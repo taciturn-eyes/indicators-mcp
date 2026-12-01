@@ -29,3 +29,17 @@ uv run main.py
 ```powershell
 uv run python -m unittest discover -s tests -v
 ```
+
+## 配置
+```json
+{
+  "mcpServers": {
+    "indicators-mcp": {
+      "command": "D:\\dev\\cmp_scripts\\indicators-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\dev\\cmp_scripts\\indicators-mcp\\main.py"
+      ]
+    }
+  }
+}
+```
