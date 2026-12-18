@@ -1,5 +1,5 @@
 BINANCE_KLINE_URL = "https://fapi.binance.com/fapi/v1/klines"
-KLINE_LIMIT = 250
+KLINE_LIMIT = 360
 REQUEST_TIMEOUT_SECONDS = 10
 
 DEFAULT_SCAN_SYMBOLS = ("BTC", "ETH", "XAU", "CL", "TQQQ", "SOXL")
