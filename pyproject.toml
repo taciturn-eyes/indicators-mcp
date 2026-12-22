@@ -1,3 +1,7 @@
+[build-system]
+requires = ["maturin>=1.9,<2.0"]
+build-backend = "maturin"
+
 [project]
 name = "indicators-mcp"
 version = "0.1.0"
@@ -10,3 +14,9 @@ dependencies = [
     "pandas",
     "requests",
 ]
+
+[tool.maturin]
+manifest-path = "Cargo.toml"
+module-name = "indicators_mcp._rust"
+python-source = "."
+features = ["extension-module"]

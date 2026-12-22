@@ -12,6 +12,11 @@ pub struct Candle {
     pub close: f64,
     pub volume: f64,
     pub close_time: i64,
+    pub quote_volume: f64,
+    pub trades: i64,
+    pub taker_buy_base: f64,
+    pub taker_buy_quote: f64,
+    pub ignore: String,
 }
 
 pub(super) fn parse_klines(data: &Value) -> Result<Vec<Candle>, MarketError> {
@@ -59,6 +64,26 @@ fn parse_kline(row: &Value, index: usize) -> Result<Candle, MarketError> {
         close: number(4)?,
         volume: number(5)?,
         close_time: timestamp(6)?,
+        quote_volume: number(7)?,
+        trades: fields
+            .get(8)
+            .and_then(parse_i64)
+            .ok_or(MarketError::InvalidKline {
+                index,
+                reason: "成交笔数无效",
+            })?,
+        taker_buy_base: number(9)?,
+        taker_buy_quote: number(10)?,
+        ignore: fields
+            .get(11)
+            .map(|value| match value {
+                Value::String(text) => text.clone(),
+                other => other.to_string(),
+            })
+            .ok_or(MarketError::InvalidKline {
+                index,
+                reason: "扩展字段缺失",
+            })?,
     };
 
     if candle.high < candle.low {

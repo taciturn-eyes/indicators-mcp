@@ -2,8 +2,8 @@ from typing import List
 
 from mcp.server.fastmcp import FastMCP
 
-from .analysis import analyze_single_timeframe
-from .config import DEFAULT_SCAN_INTERVALS, DEFAULT_SCAN_SYMBOLS
+from .analysis import analyze_multiple_timeframes
+from .config import DEFAULT_SCAN_INTERVALS, DEFAULT_SCAN_SYMBOLS, KLINE_LIMIT
 from .radar import scan_binance_futures as scan_radar
 
 
@@ -24,17 +24,13 @@ def scan_binance_futures(
 
 
 @mcp.tool()
-def analyze_binance_futures(
-    symbol: str = "BTCUSDT", intervals: List[str] = ["1d", "4h", "1h", "5m"]
-) -> str:
+def analyze_binance_futures(symbol: str = "BTCUSDT", intervals: List[str] = ["1d", "4h", "1h", "5m"]) -> str:
     """深度分析单个合约，可传简称或标准合约代码，并按指定周期输出K线细节。"""
     if not intervals:
         intervals = ["1d", "4h", "1h", "5m"]
 
-    results = []
-    for interval in intervals:
-        try:
-            results.append(analyze_single_timeframe(symbol, interval.strip(), 250))
-        except Exception as error:
-            results.append(f"[{interval}] 获取失败: {error}")
+    try:
+        results = analyze_multiple_timeframes(symbol, [interval.strip() for interval in intervals], KLINE_LIMIT)
+    except Exception as error:
+        results = [f"[{interval}] 获取失败: {error}" for interval in intervals]
     return "\n\n".join(results)

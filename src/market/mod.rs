@@ -18,6 +18,10 @@ pub enum MarketError {
     InvalidResponse,
     #[error("Binance K线第 {index} 行格式无效: {reason}")]
     InvalidKline { index: usize, reason: &'static str },
+    #[error("批量K线任务执行失败: {0}")]
+    BatchTaskFailed(String),
+    #[error("批量K线任务结果缺失")]
+    BatchResultMissing,
     #[error(transparent)]
     Request(#[from] reqwest::Error),
 }
@@ -36,7 +40,12 @@ mod tests {
             "9.0",
             "11.0",
             "25.5",
-            1_700_000_059_999_i64
+            1_700_000_059_999_i64,
+            "280.0",
+            12,
+            "14.5",
+            "159.5",
+            "0"
         ]]);
         let candles = models::parse_klines(&rows).unwrap();
 
@@ -44,6 +53,8 @@ mod tests {
         assert_eq!(candles[0].open_time, 1_700_000_000_000);
         assert_eq!(candles[0].close, 11.0);
         assert_eq!(candles[0].volume, 25.5);
+        assert_eq!(candles[0].quote_volume, 280.0);
+        assert_eq!(candles[0].trades, 12);
     }
 
     #[test]

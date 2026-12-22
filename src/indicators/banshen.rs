@@ -326,6 +326,11 @@ mod tests {
             close: (high + low) / 2.0,
             volume: 1.0,
             close_time: index as i64 * 60_000 + 59_999,
+            quote_volume: 1.0,
+            trades: 1,
+            taker_buy_base: 0.5,
+            taker_buy_quote: 0.5,
+            ignore: "0".to_owned(),
         }
     }
 

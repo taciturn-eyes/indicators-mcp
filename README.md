@@ -18,10 +18,10 @@ uv run main.py
 
 ## 模块
 
-- `indicators_mcp/market_data.py`：合约代码规范化与 K 线 API。
-- `indicators_mcp/trend.py`、`volatility.py`、`macd.py`：EMA、ATR 与 MACD 计算。
-- `indicators_mcp/banshen.py`、`wyckoff.py`：半神连续背离与威科夫量价标记。
-- `indicators_mcp/analysis.py`、`radar.py`：指标组合、深度报告与并发雷达。
+- `src/market/`：Rust 异步 Binance Futures K 线客户端与行情模型。
+- `src/indicators/`、`src/analysis.rs`：Rust 指标计算与市场分析组合。
+- `src/python.rs`：PyO3 扩展接口；Python 的 `market_data.py` 和 `analysis.py` 通过该接口获取行情与计算指标。
+- `indicators_mcp/analysis.py`、`radar.py`：保留 Python 报告排版、MCP 编排与并发扫描。
 - `indicators_mcp/server.py`：MCP 工具注册；`main.py` 是启动入口。
 
 ## 测试

@@ -122,6 +122,11 @@ mod tests {
             close: 10.5,
             volume,
             close_time: 0,
+            quote_volume: volume * 10.0,
+            trades: 1,
+            taker_buy_base: volume / 2.0,
+            taker_buy_quote: volume * 5.0,
+            ignore: "0".to_owned(),
         }
     }
 

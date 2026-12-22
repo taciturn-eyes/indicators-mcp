@@ -1,6 +1,9 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*.pyd
+*.so
+*.dylib
 build/
 dist/
 wheels/
